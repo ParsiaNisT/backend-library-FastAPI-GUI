@@ -16,8 +16,12 @@ from sqlalchemy.orm import (
 from pydantic import BaseModel
 from datetime import datetime
 
-DATABASE_URL = "postgresql://postgres:Parsia1386@localhost:5432/powells_book_store"
+from dotenv import load_dotenv
+import os
 
+load_dotenv()
+
+DATABASE_URL = os.getenv("DATABASE_URL")
 engine = create_engine(DATABASE_URL)
 
 SessionLocal = sessionmaker(
